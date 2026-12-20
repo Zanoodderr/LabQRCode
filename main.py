@@ -43,7 +43,19 @@ def decode(qrcode):
     return "".join(result)
 
 
-# Display the QR code in the terminal
+# Display the QR code with a quiet zone
 def print_qrcode(qrcode):
+    black = "\033[40m  \033[0m"
+    white = "\033[47m  \033[0m"
+
+    border = white * (len(qrcode) + 8)
+
+    for _ in range(4):
+        print(border)
+
     for row in qrcode:
-        print("".join("██" if bit else "  " for bit in row))
+        line = "".join(black if bit else white for bit in row)
+        print(white * 4 + line + white * 4)
+
+    for _ in range(4):
+        print(border)

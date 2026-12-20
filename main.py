@@ -41,3 +41,9 @@ def decode(qrcode):
         result.append(chr(int(byte, 2)))
 
     return "".join(result)
+
+
+# Display the QR code in the terminal
+def print_qrcode(qrcode):
+    for row in qrcode:
+        print("".join("██" if bit else "  " for bit in row))

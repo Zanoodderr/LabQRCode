@@ -1,4 +1,4 @@
-from main import decode, read_data_bits
+from main import decode, read_data_bits, print_qrcode
 
 rows = [
     "111111101011101111111",
@@ -29,7 +29,10 @@ qrcode = [list(map(int, row)) for row in rows]
 bits = read_data_bits(qrcode)
 message = decode(qrcode)
 
-print(f"QR code size: {len(qrcode)}x{len(qrcode[0])}")
+print("\nQR Code:\n")
+print_qrcode(qrcode)
+
+print(f"\nQR code size: {len(qrcode)}x{len(qrcode[0])}")
 print(f"Encoding mode: {bits[:4]}")
 print(f"Message length: {int(bits[4:12], 2)}")
 print(f"Decoded message: {message}")
